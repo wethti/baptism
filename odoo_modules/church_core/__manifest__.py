@@ -1,0 +1,16 @@
+{
+    "name": "Church Core",
+    "version": "17.0.0.1.0",
+    "summary": "Member extensions, auth, base models for the Baptism church platform.",
+    "description": "Extends res.partner with church-member fields and provides JWT-based auth controllers under /api/v1/auth/*. Foundation for the other church_* modules.",
+    "author": "Baptism Platform",
+    "website": "https://github.com/wethti/baptism",
+    "license": "LGPL-3",
+    "category": "Religion",
+    "depends": ["base", "contacts", "mail"],
+    "data": [],
+    "demo": [],
+    "installable": True,
+    "application": True,
+    "auto_install": False,
+}

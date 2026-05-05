@@ -1,0 +1,224 @@
+openapi: 3.0.3
+info:
+  title: Baptism Church App API
+  description: |
+    REST-over-JSON contract between the Flutter mobile app and the Odoo 17 backend.
+    Single source of truth for app traffic. JSON-RPC is reserved for staff/admin tooling
+    (see ADR-0002) and is not documented here.
+
+    All endpoints are versioned under `/api/v1`. Breaking changes require a major version bump.
+    Authentication is bearer JWT issued by the backend on `POST /api/v1/auth/login`.
+  version: 0.1.0
+  contact:
+    name: Baptism Platform
+    url: https://github.com/wethti/baptism
+
+servers:
+  - url: https://api.example.com
+    description: Production
+  - url: http://localhost:8069
+    description: Local Odoo via docker-compose
+
+tags:
+  - name: auth
+    description: Authentication and session lifecycle.
+  - name: profile
+    description: The current authenticated member's profile.
+
+paths:
+  /api/v1/auth/login:
+    post:
+      tags: [auth]
+      summary: Exchange credentials for a JWT
+      description: |
+        Authenticates a member by email + password and returns a signed JWT to be presented
+        as `Authorization: Bearer <token>` on subsequent authenticated calls. Rate-limited
+        per IP and per email.
+      operationId: authLogin
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Authentication succeeded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LoginResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Too many login attempts
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          $ref: "#/components/responses/InternalError"
+
+  /api/v1/me:
+    get:
+      tags: [profile]
+      summary: Get the current authenticated member's profile
+      description: |
+        Returns the partner record of the currently authenticated user, projected to the
+        fields the app needs. Server is the source of truth — clients must not synthesize or
+        cache this response beyond a normal TTL.
+      operationId: getMe
+      responses:
+        "200":
+          description: Current member profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Me"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "500":
+          $ref: "#/components/responses/InternalError"
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+          example: member@example.com
+        password:
+          type: string
+          format: password
+          minLength: 8
+        device_id:
+          type: string
+          description: Stable per-device identifier for session tracking.
+          nullable: true
+
+    LoginResponse:
+      type: object
+      required: [access_token, token_type, expires_in, member]
+      properties:
+        access_token:
+          type: string
+          description: Signed JWT to present in Authorization header.
+        token_type:
+          type: string
+          enum: [Bearer]
+        expires_in:
+          type: integer
+          description: Token lifetime in seconds.
+          example: 3600
+        member:
+          $ref: "#/components/schemas/Me"
+
+    Me:
+      type: object
+      required: [id, name, email, church_role]
+      properties:
+        id:
+          type: integer
+          description: Odoo res.partner id.
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        avatar_url:
+          type: string
+          format: uri
+          nullable: true
+        church_role:
+          type: string
+          enum: [member, leader, staff, pastor]
+        joined_date:
+          type: string
+          format: date
+          nullable: true
+        timezone:
+          type: string
+          description: IANA timezone, e.g. "America/Los_Angeles".
+          example: America/Los_Angeles
+        gamification:
+          $ref: "#/components/schemas/GamificationSummary"
+
+    GamificationSummary:
+      type: object
+      description: Server-authoritative gamification snapshot. Client renders, never computes.
+      properties:
+        xp_total:
+          type: integer
+        xp_this_week:
+          type: integer
+        current_streak:
+          type: integer
+        longest_streak:
+          type: integer
+        freeze_count:
+          type: integer
+        league_id:
+          type: integer
+          nullable: true
+
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          example: invalid_credentials
+        message:
+          type: string
+          example: Email or password is incorrect.
+        details:
+          type: object
+          additionalProperties: true
+          nullable: true
+
+  responses:
+    BadRequest:
+      description: Request was malformed
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Unauthorized:
+      description: Missing or invalid bearer token
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Forbidden:
+      description: Authenticated but not allowed
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    InternalError:
+      description: Unhandled server error
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+
+security:
+  - bearerAuth: []

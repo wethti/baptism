@@ -1,0 +1,16 @@
+{
+    "name": "Church Gamification",
+    "version": "17.0.0.1.0",
+    "summary": "XP, streaks, leagues, freezes, push scheduling.",
+    "description": "Server-authoritative gamification engine. Streak/XP/league math is computed here; the app renders the result. Includes timezone-aware streak calculation, freeze mechanics, and weekly league rotation.",
+    "author": "Baptism Platform",
+    "website": "https://github.com/wethti/baptism",
+    "license": "LGPL-3",
+    "category": "Religion",
+    "depends": ["church_core", "church_lessons"],
+    "data": [],
+    "demo": [],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}
