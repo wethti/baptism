@@ -1,0 +1,16 @@
+{
+    "name": "Church Events",
+    "version": "17.0.0.1.0",
+    "summary": "Extends calendar.event with app sync + RSVP.",
+    "description": "Bridges Odoo's calendar.event to the mobile app: RSVP, capacity, location, recurring services, push reminders. Staff manage events in Odoo; members RSVP from the app.",
+    "author": "Baptism Platform",
+    "website": "https://github.com/wethti/baptism",
+    "license": "LGPL-3",
+    "category": "Religion",
+    "depends": ["church_core", "calendar"],
+    "data": [],
+    "demo": [],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

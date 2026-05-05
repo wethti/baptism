@@ -1,0 +1,21 @@
+# Caddyfile.example — copy to Caddyfile and fill in domain + email
+# Caddy fronts Odoo (web UI for staff + REST API at /api/v1/* for the app).
+
+{$DOMAIN:example.com} {
+    encode zstd gzip
+
+    # Long-polling endpoint Odoo uses for real-time UI
+    handle_path /longpolling/* {
+        reverse_proxy odoo:8072
+    }
+
+    # Everything else (web UI + REST API)
+    reverse_proxy odoo:8069 {
+        header_up X-Forwarded-Host {host}
+        header_up X-Real-IP {remote_host}
+    }
+
+    log {
+        output file /var/log/caddy/access.log
+    }
+}

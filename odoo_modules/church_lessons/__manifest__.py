@@ -1,0 +1,16 @@
+{
+    "name": "Church Lessons",
+    "version": "17.0.0.1.0",
+    "summary": "Lesson / unit / section / exercise hierarchy and content admin.",
+    "description": "Mirrors a Duolingo-style content hierarchy for daily devotional curriculum: lessons -> units -> sections -> exercises. Staff-facing content management lives here.",
+    "author": "Baptism Platform",
+    "website": "https://github.com/wethti/baptism",
+    "license": "LGPL-3",
+    "category": "Religion",
+    "depends": ["church_core"],
+    "data": [],
+    "demo": [],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

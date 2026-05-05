@@ -1,0 +1,16 @@
+{
+    "name": "Church Giving",
+    "version": "17.0.0.1.0",
+    "summary": "Stripe Connect / Tithely integration for tithes and offerings.",
+    "description": "Captures giving transactions from the app, reconciles to Odoo accounting, exposes giving history to members. Server is authoritative for all totals.",
+    "author": "Baptism Platform",
+    "website": "https://github.com/wethti/baptism",
+    "license": "LGPL-3",
+    "category": "Religion",
+    "depends": ["church_core", "account"],
+    "data": [],
+    "demo": [],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

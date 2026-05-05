@@ -1,0 +1,16 @@
+{
+    "name": "Church Community",
+    "version": "17.0.0.1.0",
+    "summary": "Prayer requests, opt-in member directory, moderation queue.",
+    "description": "Member-to-member community surface: prayer requests with privacy controls (public / group / leaders-only / anonymous), an opt-in directory enforced server-side via record rules, and a staff moderation queue.",
+    "author": "Baptism Platform",
+    "website": "https://github.com/wethti/baptism",
+    "license": "LGPL-3",
+    "category": "Religion",
+    "depends": ["church_core", "mail"],
+    "data": [],
+    "demo": [],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}
