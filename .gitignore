@@ -1,0 +1,58 @@
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Python / Odoo
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ruff_cache/
+.pytest_cache/
+
+# Flutter / Dart
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/.packages
+app/.pub-cache/
+app/.pub/
+app/build/
+app/.metadata
+app/pubspec.lock
+app/ios/Pods/
+app/ios/.symlinks/
+app/ios/Flutter/Flutter.framework
+app/ios/Flutter/Flutter.podspec
+app/android/.gradle/
+app/android/app/debug
+app/android/app/profile
+app/android/app/release
+app/android/local.properties
+app/android/key.properties
+app/coverage/
+app/.fvm/
+
+# Docker volumes / runtime
+infra/data/
+infra/.volumes/
+
+# Logs
+*.log
+
+# Generated
+*.g.dart
+*.freezed.dart
